@@ -1,4 +1,4 @@
-CREATE TABLE PERSONS (
+CREATE TABLE persons (
     name VARCHAR(255) NOT NULL,
     surname VARCHAR(255) NOT NULL,
     age INT NOT NULL,

@@ -1,5 +1,6 @@
 package ru.netology.netologyhibernate.controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -20,6 +21,21 @@ public class PersonController {
 
     @GetMapping("/by-city")
     public List<Person> getPersonsByCity(@RequestParam String city) {
-        return personRepository.getPersonsByCity(city);
+        return personRepository.findByCityOfLiving(city);
+    }
+
+    @GetMapping("/by-age")
+    public List<Person> getPersonsByAgeLessThan(@RequestParam int age) {
+        return personRepository.findByAgeLessThanOrderByAgeAsc(age);
+    }
+
+    @GetMapping("/by-name-surname")
+    public ResponseEntity<Person> getPersonByNameAndSurname(
+            @RequestParam String name,
+            @RequestParam String surname
+    ) {
+        return personRepository.findByNameAndSurname(name, surname)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
